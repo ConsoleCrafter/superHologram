@@ -1,0 +1,14 @@
+# SuperHologram
+#
+# prefix     = Text vor jeder Plugin-Nachricht (Farbcodes mit &)
+# permission = Permission zum Verwalten von Hologrammen
+# standard-npc = EntityType fuer neue NPCs (z.B. VILLAGER, ZOMBIE, ALLAY)
+# schatten   = Schatten unter der Schrift
+# sichtweite = 1.0 ist normal, kleinere Werte zeigen die Anzeige nur aus der Naehe
+
+prefix: '&8[&6SuperHologram&8]&f '
+permission: 'hologram.admin'
+standard-npc: 'VILLAGER'
+schatten: false
+sichtweite: 1.0
+format-version: 1

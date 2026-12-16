@@ -1,0 +1,75 @@
+plugins {
+    id 'java'
+}
+
+group = 'de.consolecrafter'
+
+def mainClassFile = file('src/main/java/de/consolecrafter/superhologram/SuperHologram.java')
+def versionMatcher = mainClassFile.text =~ /VERSION\s*=\s*"([^"]+)"/
+
+if (!versionMatcher.find()) {
+    throw new GradleException('Could not find VERSION in SuperHologram.java')
+}
+
+version = versionMatcher.group(1)
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'spigot'
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+    }
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java']
+    }
+    modern {
+        java.srcDirs = ['src/modern/java']
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    modernCompileOnly 'io.papermc.paper:paper-api:1.19.4-R0.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+    options.compilerArgs.add('-Xlint:-options')
+}
+
+tasks.named('compileModernJava', JavaCompile) {
+    options.release = 17
+}
+
+tasks.jar {
+    archiveBaseName = 'SuperHologram'
+    archiveVersion = project.version
+    from sourceSets.modern.output
+    manifest {
+        attributes(
+                'Implementation-Title': 'SuperHologram',
+                'Implementation-Version': project.version
+        )
+    }
+}
+
+tasks.processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}

@@ -1,0 +1,18 @@
+name: SuperHologram
+version: '${version}'
+main: de.consolecrafter.superhologram.SuperHologram
+api-version: '1.13'
+authors: [consolecrafter]
+description: 'Floating text, framed displays, clickable holograms and NPCs for Spigot and Paper.'
+website: 'https://github.com/consolecrafter/SuperHologram'
+
+commands:
+  hologram:
+    description: 'Create and edit holograms and NPCs'
+    usage: '/hologram <create|add|set|remove|move|center|delete|list|type|command|message|npc|info|reload>'
+    aliases: [holo, holograms, sh]
+
+permissions:
+  hologram.admin:
+    description: 'Allows managing holograms and NPCs'
+    default: op
